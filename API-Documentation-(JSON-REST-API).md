@@ -58,6 +58,7 @@ A valid JSON-RPC request is sent via HTTP with the HTTP header `Content-Type: ap
 				"notes": "Your text here!",
 				"image": null,
 				"consent": null,
+				"files": null,
 				"custom_fields": "MyField=MyValue&",
 				"last_modified": "2020-02-29 15:58:18",
 				"removed": 0
@@ -111,6 +112,7 @@ A valid JSON-RPC request is sent via HTTP with the HTTP header `Content-Type: ap
 				"notes": "Your text here!",
 				"image": null,
 				"consent": null,
+				"files": null,
 				"custom_fields": "MyField=MyValue&",
 				"last_modified": "2020-02-29 15:58:18",
 				"removed": 0
@@ -132,3 +134,4 @@ A valid JSON-RPC request is sent via HTTP with the HTTP header `Content-Type: ap
 # Data Format
 - Date String: `2020-01-01 18:00:00`
 - Customer Custom Fields: key-value pairs, URL encoded, separated with `&`, e.g. `Eye%20Color=green&Another%20Key=Another%20Value`
+- Files: JSON array with base64 encoded file content, e.g. `[{"name":"testfile.pdf", "content":"<BASE64>"}, .......]`
