@@ -65,7 +65,9 @@ A valid JSON-RPC request is sent via HTTP with the HTTP header `Content-Type: ap
 			},
 			.......................
 		],
-		"vouchers": []
+		"vouchers": [],
+		"calendars": [],
+		"appointments": []
 	}
 }
 ```
@@ -119,7 +121,9 @@ A valid JSON-RPC request is sent via HTTP with the HTTP header `Content-Type: ap
 			},
 			...................
 		],
-		"vouchers": []
+		"vouchers": [],
+		"calendars": [],
+		"appointments": []
 	}
 }
 ```
