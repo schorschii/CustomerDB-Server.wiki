@@ -137,6 +137,6 @@ A valid JSON-RPC request is sent via HTTP with the HTTP header `Content-Type: ap
 
 # Data Format
 - Date String: `2020-01-01 18:00:00`
-- Dates `issued`, `valid_until`, `redeemed`, `last_modified` should be in UTC so that there are no conflicts with clients in different time zones (the client application should convert the time according to the current time zone)
+- Dates `issued`, `valid_until`, `redeemed`, `last_modified` should be in UTC so that there are no conflicts with clients in different time zones (the client application should display the time according to the current time zone)
 - Customer Custom Fields: key-value pairs, URL encoded, separated with `&`, e.g. `Eye%20Color=green&Another%20Key=Another%20Value`
 - Files: JSON array with base64 encoded file content, e.g. `[{"name":"testfile.pdf", "content":"<BASE64>"}, .......]`
