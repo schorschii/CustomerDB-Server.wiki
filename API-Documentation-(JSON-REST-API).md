@@ -81,7 +81,11 @@ A valid JSON-RPC request is sent via HTTP with the HTTP header `Content-Type: ap
 - `customers` - array of customer objects to upload/update on the server
   - attributes: `id` Bigint, `title` String, `first_name` String, `last_name` String, `phone_home` String, `phone_mobile` String, `phone_work` String, `email` String, `street` String, `zipcode` String, `city` String, `country` String, `birthday` Date String (optional), `customer_group` String, `newsletter` Int, `notes` String, `image` Base64 Encoded Image String (optional), `consent` Base64 Encoded Image String (optional), `custom_fields` String (details see below), `last_modified` Date String, `removed` Int
 - `vouchers` - array of voucher objects to upload/update on the server
-  - attributes: `id` Bigint, `original_value` String, `curren_value` String, `voucher_no` String, `from_customer` String, `for_customer` String, `issued` Date String, `valid_until` Date String, `redeemed` Date String, `notes` String, `last_modified` Date String, `removed` Int
+  - attributes: `id` Bigint, `original_value` String, `current_value` String, `voucher_no` String, `from_customer` String (deprecated), `from_customer_id` Bigint (null), `for_customer` String (deprecated), `for_customer_id` Bigint (null), `issued` Date String, `valid_until` Date String, `redeemed` Date String, `notes` String, `last_modified` Date String, `removed` Int
+- `calendars` - array of calendar objects to upload/update on the server
+  - attributes: `id` Bigint, `title` String, `color` String, `notes` String, `last_modified` Date String, `removed` Int
+- `appointments` - array of appointment objects to upload/update on the server
+  - attributes: `id` Bigint, `calendar_id` Bigint, `title` String, `notes` String, `time_start` Date String, `time_end` Date String, `fullday` Int, `customer` String (deprecated), `customer_id` Bigint (null), `location` String, `last_modified` Date String, `removed` Int
 
 **!! A record is only updated if `last_modified` in the request is later than `last_modified` of the record on the server !!**
 
@@ -140,3 +144,4 @@ A valid JSON-RPC request is sent via HTTP with the HTTP header `Content-Type: ap
 - Dates `issued`, `valid_until`, `redeemed`, `last_modified` should be in UTC so that there are no conflicts with clients in different time zones (the client application should display the time according to the current time zone)
 - Customer Custom Fields: key-value pairs, URL encoded, separated with `&`, e.g. `Eye%20Color=green&Another%20Key=Another%20Value`
 - Files: JSON array with base64 encoded file content, e.g. `[{"name":"testfile.pdf", "content":"<BASE64>"}, .......]`
+- Color: HTML hex notation (e.g. `#ffffff`)
