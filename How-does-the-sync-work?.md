@@ -1,1 +1,0 @@
-![Sync Data Flow Scheme](https://georg-sieber.de/img/media/customerdb-sync-schematic.png)
